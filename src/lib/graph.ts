@@ -26,8 +26,11 @@ let msal: PublicClientApplication | null = null
 export const embedded = (() => {
   try { return window.self !== window.top } catch { return true }
 })()
-// Must also be registered as a Single-page application redirect URI in Entra.
-const POPUP_REDIRECT = () => `${window.location.origin}/popup.html`
+// Where Microsoft sends the pop-up back to. It must be a redirect URI registered on the To Do's
+// Entra app (29483c74-…), and only https://todo.hlwt.com (and /) is: /popup.html never was, so
+// pop-up sign-in inside the hub ended on Microsoft's AADSTS50011 error page. The board's own
+// page hands the answer to the window that opened the pop-up (src/main.tsx).
+const POPUP_REDIRECT = () => window.location.origin
 
 async function getMsal() {
   if (!msal) {
