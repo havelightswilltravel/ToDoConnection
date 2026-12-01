@@ -26,13 +26,10 @@ function msalRelayResponse(): boolean {
 }
 
 if (msalRelayResponse()) {
-  document.title = 'Signing in…'
-  document.getElementById('root')!.textContent = 'Signing in…'
-  import('@azure/msal-browser/redirect-bridge')
-    .then((m) => m.broadcastResponseToMainFrame())
-    .catch(() => {
-      document.getElementById('root')!.textContent = 'Sign-in could not finish. Close this window and try again.'
-    })
+  // Hand over to the relay page (public/popup.html → src/popup.ts), keeping Microsoft's answer in
+  // the URL. Importing the MSAL bridge here instead made Vite share a chunk between the two pages,
+  // which ran this file inside popup.html and broke the relay.
+  window.location.replace(`/popup.html${window.location.search}${window.location.hash}`)
 } else {
   createRoot(document.getElementById('root')!).render(<App />)
 }
