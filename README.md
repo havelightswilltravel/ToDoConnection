@@ -84,5 +84,9 @@ Still public (no hub needed): the JavaScript/CSS bundle, icons and `popup.html` 
 
 Unset `HUB_ENFORCE` to go back to the old Microsoft sign-in screen (nothing else changes).
 
-Entra (To Do's app registration, **Single-page application** platform): the redirect URIs
-`https://todo.hlwt.com` and `https://todo.hlwt.com/popup.html` must both be listed.
+Entra (To Do's app registration `29483c74-…`, **Single-page application** platform): the redirect
+URI `https://todo.hlwt.com` is the only one needed. Pop-up and silent (hidden-frame) sign-ins
+come back to it; `src/main.tsx` relays Microsoft's answer to the board when the page loads
+inside the pop-up, and `middleware.ts` serves the relay page (`popup.html`) for the hidden frame
+(the only cross-site frame load of this site). `frame-ancestors` allows `'self'` as well as the
+hub, because that hidden frame sits inside the board's own frame.
