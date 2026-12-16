@@ -1,53 +1,75 @@
-/* ============ BRAND THEME — swap these to your company colors ============ */
+/* ============ HLWT Hub theme (hub.hlwt.com app/globals.css) ============
+   navy #001D3B, royal #064789, gold #FFBF00, chrome white; soft corners, glass bars.
+   Light/dark is <html data-theme>, set before paint in index.html: inside the hub's frame it
+   follows the hub's own light/dark switch; opened on its own it follows the device. */
 :root {
+  color-scheme: light;
   --navy: #001d3b;           /* HLWT navy */
-  --brand: #064789;          /* HLWT blue: buttons, selection */
-  --brand-strong: #001d3b;
-  --brand-soft: rgba(6, 71, 137, 0.12);
+  --royal: #064789;          /* HLWT royal blue */
+  --brand: #064789;          /* buttons, selection */
+  --brand-strong: #0a55a0;
+  --brand-soft: rgba(6, 71, 137, 0.1);
   --gold: #ffbf00;           /* HLWT gold */
-  --accent: #946c00;         /* readable gold-brown for text on light */
-  --accent-soft: rgba(255, 191, 0, 0.22);
-  /* ======================================================================= */
-  --bg: #f5f5f7;
+  --accent: #7a5600;         /* readable gold-brown for text on light */
+  --accent-soft: rgba(255, 191, 0, 0.2);
+  --font: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI Variable", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --spring: cubic-bezier(0.34, 1.32, 0.5, 1);
+  --bg: #f4f6f9;
   --surface: #ffffff;
-  --column: rgba(120, 120, 128, 0.1);
-  --text: #1d1d1f;
-  --muted: #6e6e73;
-  --line: rgba(60, 60, 67, 0.14);
-  --danger: #ff3b30;
-  --warn: #ff9500;
-  --ok: #34c759;
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.05), 0 4px 14px rgba(0, 0, 0, 0.06);
-  --shadow-lg: 0 20px 60px rgba(0, 0, 0, 0.22);
-  --glass: rgba(255, 255, 255, 0.72);
-  --r-lg: 22px;
-  --r-md: 16px;
-  --r-sm: 11px;
+  --surface-2: #f7f8fa;
+  --column: #eef1f5;
+  --text: #0a1a2f;
+  --text-2: #4a5a70;
+  --muted: #7b8aa0;
+  --line: #e3e7ed;
+  --hairline: rgba(10, 26, 47, 0.08);
+  --hover: rgba(6, 71, 137, 0.07);
+  --danger: #c4362b;
+  --warn: #b86a00;
+  --ok: #138a52;
+  --shadow: 0 1px 2px rgba(0, 29, 59, 0.05), 0 8px 24px -12px rgba(0, 29, 59, 0.14);
+  --shadow-sm: 0 1px 2px rgba(0, 29, 59, 0.05);
+  --shadow-lg: 0 2px 4px rgba(0, 29, 59, 0.05), 0 24px 60px -12px rgba(0, 29, 59, 0.3);
+  --glass: rgba(255, 255, 255, 0.86);
+  --r-lg: 20px;
+  --r-md: 14px;
+  --r-sm: 10px;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #000000;
-    --surface: #1c1c1e;
-    --column: rgba(120, 120, 128, 0.18);
-    --text: #f5f5f7;
-    --muted: #98989d;
-    --line: rgba(235, 235, 245, 0.14);
-    --glass: rgba(28, 28, 30, 0.72);
-    --brand: #4b95e0;
-    --brand-strong: #6aa9ea;
-    --brand-soft: rgba(75, 149, 224, 0.2);
-    --accent: #ffbf00;
-    --accent-soft: rgba(255, 191, 0, 0.18);
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 14px rgba(0, 0, 0, 0.35);
-  }
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #050d18;
+  --surface: #0b1626;
+  --surface-2: #0f1c2f;
+  --column: rgba(255, 255, 255, 0.04);
+  --text: #f2f5fa;
+  --text-2: #a8b6c9;
+  --muted: #6f7f96;
+  --line: rgba(255, 255, 255, 0.09);
+  --hairline: rgba(255, 255, 255, 0.08);
+  --hover: rgba(255, 255, 255, 0.06);
+  --glass: rgba(16, 32, 56, 0.55);
+  --brand: #6aa8ef;
+  --brand-strong: #8bbcf3;
+  --brand-soft: rgba(106, 168, 239, 0.14);
+  --accent: #ffd45c;
+  --accent-soft: rgba(255, 191, 0, 0.13);
+  --danger: #ff7b6e;
+  --warn: #ffb347;
+  --ok: #46d08a;
+  --shadow: 0 1px 1px rgba(0, 0, 0, 0.3), 0 14px 40px -10px rgba(0, 0, 0, 0.6);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 24px 70px -10px rgba(0, 0, 0, 0.75);
 }
 
 * { box-sizing: border-box; }
 html, body, #root { height: 100%; }
 body {
   margin: 0; background: var(--bg); color: var(--text);
-  font: 15px/1.4 -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Segoe UI', system-ui, sans-serif;
-  -webkit-font-smoothing: antialiased;
+  font: 14px/1.45 var(--font);
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility;
+  background-image: radial-gradient(1100px 420px at 55% -140px, rgba(6, 71, 137, 0.1), transparent 70%), radial-gradient(700px 300px at 85% -60px, rgba(255, 191, 0, 0.08), transparent 70%);
+  background-repeat: no-repeat;
 }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { -webkit-tap-highlight-color: transparent; }
@@ -77,7 +99,7 @@ button { cursor: pointer; }
 .btn:active { transform: scale(0.97); }
 .btn:disabled { opacity: .5; }
 .btn.primary { background: var(--brand); color: #fff; }
-@media (prefers-color-scheme: dark) { .btn.primary { color: #001d3b; } }
+[data-theme="dark"] .btn.primary { color: #001d3b; }
 .btn.primary:hover { background: var(--brand-strong); }
 .btn.danger { color: var(--danger); background: transparent; }
 .btn.ghost { background: transparent; color: var(--muted); }
@@ -172,7 +194,7 @@ textarea { resize: vertical; }
 .tab span { opacity: .7; font-weight: 500; margin-left: 2px; }
 .tab.on { background: var(--brand); color: #fff; }
 .tab.over { box-shadow: 0 0 0 3px var(--gold); }
-@media (prefers-color-scheme: dark) { .tab.on { color: #001d3b; } }
+[data-theme="dark"] .tab.on { color: #001d3b; }
 .empty { color: var(--muted); text-align: center; padding: 24px 0; margin: 0; }
 .btn.on { background: var(--brand-soft); color: var(--brand); }
 .lbl { display: inline; }
@@ -240,3 +262,73 @@ textarea { resize: vertical; }
 @media (hover: none) { .col-del { opacity: .7; } }
 .m-del { border: 0; background: transparent; color: var(--danger); font-weight: 550; padding: 14px; margin-top: 8px; }
 .hint.warn { color: var(--danger); font-weight: 550; }
+
+/* ============================================================ HLWT Hub look ===
+   The hub's pieces (hub.hlwt.com app/globals.css): a glass page bar with soft corners
+   (viewer bar / PageHead), 11px-corner buttons, the segmented control, hairline cards.
+   Inside the hub's frame (html[data-embedded]) the bar drops the logo/name and the
+   account button: the hub's own bar names the page and the hub handles sign-in. */
+::selection { background: rgba(255, 191, 0, 0.45); }
+:focus-visible { outline: 2.5px solid var(--brand); outline-offset: 2px; border-radius: 10px; }
+.topbar {
+  margin: 16px 24px 0; padding: 8px 8px 8px 12px; border: 1px solid var(--line); border-radius: 20px;
+  box-shadow: var(--shadow), inset 0 1px 0 rgba(255, 255, 255, 0.35); top: 8px;
+  -webkit-backdrop-filter: blur(28px) saturate(180%); backdrop-filter: blur(28px) saturate(180%);
+}
+.brand { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+.brand-ico { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; background: var(--brand-soft); color: var(--brand); flex: none; }
+.brand-crumb { display: block; font-size: 12px; font-weight: 650; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; line-height: 1.2; }
+.brand-name { display: block; line-height: 1.25; }
+html[data-embedded] .brand, html[data-embedded] .topbar .btn.ghost { display: none; }
+html[data-embedded] .topbar { margin-top: 16px; top: 0; padding-left: 8px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 38px; padding: 0 14px; border-radius: 11px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--text); font-weight: 650; font-size: 13.5px; box-shadow: var(--shadow-sm);
+  transition: background 0.25s var(--ease), transform 0.35s var(--spring); }
+.btn:hover { background: var(--hover); }
+.btn:active { transform: scale(0.95); }
+.btn.primary { background: var(--royal); border-color: var(--royal); color: #fff; box-shadow: 0 1px 2px rgba(0, 29, 59, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.15); }
+.btn.primary:hover { background: #0a55a0; }
+[data-theme="dark"] .btn.primary { color: #fff; }
+.btn.danger, .btn.ghost { border-color: transparent; box-shadow: none; }
+.btn.big { height: 46px; border-radius: 14px; padding: 0 24px; font-size: 15px; }
+.btn.on { border-color: color-mix(in srgb, var(--brand) 30%, var(--line)); }
+.filters { padding: 14px 24px 4px; }
+.segmented { border-radius: 11px; background: var(--surface-2); border: 1px solid var(--line); gap: 2px; }
+.segmented button { border-radius: 8px; height: 32px; padding: 0 12px; font-weight: 600; font-size: 13.5px; color: var(--text-2); transition: background 0.2s, color 0.2s; }
+.segmented button:hover { color: var(--text); }
+.segmented button.on { color: var(--brand); box-shadow: var(--shadow-sm); }
+.search, .filters select, .modal input, .modal select, .modal textarea { border: 1px solid var(--line); background: var(--surface); border-radius: var(--r-sm); height: 38px; transition: border-color 0.2s, box-shadow 0.2s; }
+.modal textarea { height: auto; padding: 10px 12px; }
+.search:focus, .modal input:focus, .modal select:focus, .modal textarea:focus { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); }
+.chip { background: var(--surface); border: 1px solid var(--line); color: var(--text-2); font-weight: 600; transition: background 0.2s, color 0.2s, border-color 0.2s; }
+.chip:hover { background: var(--hover); }
+.chip.on { border-color: color-mix(in srgb, var(--brand) 30%, var(--line)); }
+.column { background: var(--surface-2); border: 1px solid var(--line); border-radius: var(--r-lg); padding: 10px; box-shadow: var(--shadow-sm); }
+.column-head h2 { font-size: 15px; font-weight: 700; letter-spacing: -0.015em; }
+.card { border: 1px solid var(--line); border-radius: var(--r-md); box-shadow: var(--shadow-sm); transition: transform 0.35s var(--spring), box-shadow 0.3s var(--ease), border-color 0.2s; }
+.card:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: color-mix(in srgb, var(--brand) 30%, var(--line)); }
+.card-title { font-weight: 600; }
+.pill { font-weight: 650; font-size: 11.5px; }
+.pill.due.overdue { background: color-mix(in srgb, var(--danger) 13%, transparent); }
+.pill.due.soon { background: rgba(255, 191, 0, 0.2); color: var(--accent); }
+.add-btn:hover { background: var(--hover); }
+.add-input { border: 1px solid var(--brand); box-shadow: 0 0 0 3px var(--brand-soft); border-radius: var(--r-md); }
+.scrim { background: rgba(0, 29, 59, 0.38); }
+.modal { border-radius: 24px; border: 1px solid var(--line); }
+.panel { background: var(--surface-2); border: 1px solid var(--line); }
+.tab { border-radius: 11px; background: var(--surface); border: 1px solid var(--line); }
+.tab.on { background: var(--royal); border-color: var(--royal); color: #fff; }
+[data-theme="dark"] .tab.on { color: #fff; }
+.toast { border: 1px solid var(--line); background: var(--glass); }
+.tip { border-radius: 14px; border: 1px solid color-mix(in srgb, var(--gold) 40%, var(--line)); }
+.banner { border-radius: var(--r-md); }
+.app { animation: hubIn 0.6s var(--ease) both; }
+@keyframes hubIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .app { animation: none; } }
+@media (max-width: 700px) {
+  .topbar { margin: calc(8px + env(safe-area-inset-top)) 12px 0; padding: 6px 6px 6px 8px; border-radius: 18px; }
+  html[data-embedded] .topbar { margin-top: 8px; }
+  .topbar .btn { border-radius: 11px; }
+  .tabs { padding: 8px 14px; }
+  .tab { border-radius: 11px; }
+}
