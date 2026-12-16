@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <meta name="theme-color" content="#f5f5f7" />
+    <meta name="theme-color" content="#f4f6f9" />
     <title>HLWT To Do</title>
     <link rel="icon" href="/favicon.svg" />
     <link rel="manifest" href="/manifest.webmanifest" />
@@ -12,6 +12,19 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
     <meta name="apple-mobile-web-app-title" content="To Do" />
+    <script>
+      /* Light/dark before first paint. Inside the HLWT Hub's frame: mark <html data-embedded> and
+         follow the hub's light/dark switch (the hub posts {source:"hlwt-hub",type:"theme"} when the
+         frame loads and when the switch flips; only hub.hlwt.com, the hub's Vercel previews and
+         localhost are listened to, and the message carries nothing but "light" or "dark").
+         Opened on its own: follow the device setting, live. */
+      (function(){try{var d=document.documentElement,mq=matchMedia('(prefers-color-scheme: dark)'),hub=null,k='hub-theme',ok=function(t){return t==='light'||t==='dark'};
+      var set=function(){d.setAttribute('data-theme',hub||(mq.matches?'dark':'light'))};
+      if(window.self!==window.top){d.setAttribute('data-embedded','');try{var s=sessionStorage.getItem(k);if(ok(s))hub=s}catch(e){}
+      var o=/^https:\/\/(hub\.hlwt\.com|hlwt-hub(-[a-z0-9-]+)?\.vercel\.app)$|^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/;
+      addEventListener('message',function(m){var x=m.data;if(!o.test(m.origin)||!x||x.source!=='hlwt-hub'||x.type!=='theme'||!ok(x.theme))return;hub=x.theme;set();try{sessionStorage.setItem(k,hub)}catch(e){}})}
+      set();(mq.addEventListener?mq.addEventListener('change',set):mq.addListener(set))}catch(e){}})()
+    </script>
   </head>
   <body>
     <div id="root"></div>

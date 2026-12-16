@@ -234,7 +234,12 @@ export default function App() {
   return (
     <div className="app">
       <header className="topbar">
-        <div className="brand"><img className="logo sm" src="/logo.png" alt="HLWT" /> <span className="brand-name">ToDoConnection</span></div>
+        <div className="brand">
+          <span className="brand-ico" aria-hidden="true">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5" /><path d="m8 12.3 2.8 2.8L16.2 9.5" /></svg>
+          </span>
+          <span style={{ minWidth: 0 }}><span className="brand-crumb">Management</span><span className="brand-name">To Do's</span></span>
+        </div>
         {demoMode && <span className="demo">Demo data</span>}
         <span style={{ flex: 1 }} />
         <button className="btn" onClick={newList} aria-label="New list">+<span className="lbl"> New list</span></button>
