@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "node --test hub/hub-gate.test.mjs"
+    "test": "node --test hub/hub-gate.test.mjs tests/graph.test.mjs"
   },
   "dependencies": {
     "@azure/msal-browser": "^5.25.1",
