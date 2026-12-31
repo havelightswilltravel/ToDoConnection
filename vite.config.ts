@@ -7,7 +7,7 @@ export default defineConfig({
   build: {
     rollupOptions: {
       // popup.html: redirect page for pop-up sign-in inside the HLWT Hub.
-      input: { main: resolve(__dirname, 'index.html'), popup: resolve(__dirname, 'popup.html') },
+      input: { main: resolve(import.meta.dirname, 'index.html'), popup: resolve(import.meta.dirname, 'popup.html') },
     },
   },
 })

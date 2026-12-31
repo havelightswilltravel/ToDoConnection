@@ -27,6 +27,12 @@ export async function fetchAllTasks(
           requests: todo.map((l, n) => ({ id: String(n), method: 'GET', url: `/me/todo/lists/${l.id}/tasks?$top=100` })),
         }),
       })
+      // Responses may be out of order. A missing or duplicate sub-response
+      // must not replace the board with a partial list of tasks.
+      const expected = new Set(todo.map((_, index) => String(index)))
+      if (res.responses.length !== todo.length || res.responses.some((r) => !expected.delete(r.id))) {
+        throw new Error('Microsoft returned an incomplete task list. Please refresh.')
+      }
       const retry: TaskList[] = []
       let delay = 0
       for (const r of res.responses) {
@@ -41,13 +47,14 @@ export async function fetchAllTasks(
           }
         } else if (RETRYABLE.has(r.status)) {
           retry.push(list)
-          delay = Math.max(delay, Number(r.headers?.['Retry-After'] ?? 2 ** (attempt + 1)))
+          const seconds = Number(r.headers?.['Retry-After'] ?? r.headers?.['retry-after'])
+          delay = Math.max(delay, Number.isFinite(seconds) && seconds > 0 ? seconds : 2 ** (attempt + 1))
         } else {
           throw new Error(`Microsoft Graph ${r.status} loading "${list.name}": ${JSON.stringify(r.body)}`)
         }
       }
       todo = retry
-      if (todo.length) await wait(Math.min(delay, 20) * 1000)
+      if (todo.length && attempt < 3) await wait(Math.min(delay, 20) * 1000)
     }
     if (todo.length) throw new Error('Microsoft is rate-limiting requests (429). Wait a minute, then press Refresh.')
   }

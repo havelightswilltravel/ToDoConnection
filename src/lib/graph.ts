@@ -4,6 +4,7 @@ import {
   InteractionRequiredAuthError,
   type AccountInfo,
 } from '@azure/msal-browser'
+import { graphResult, retryGraph } from './graphResponse'
 import { config } from './config'
 import { fetchAllTasks } from './batch'
 import type { Api, NewTask, Task, TaskList } from './types'
@@ -151,11 +152,12 @@ function redirectedRecently() {
 
 async function call<T = unknown>(path: string, init: RequestInit = {}): Promise<T> {
   let refreshed = false
+  let accessToken = await token()
   for (let attempt = 0; ; attempt++) {
     const res = await fetch(path.startsWith('http') ? path : GRAPH + path, {
       ...init,
       headers: {
-        Authorization: `Bearer ${await token(refreshed)}`,
+        Authorization: `Bearer ${accessToken}`,
         'Content-Type': 'application/json',
         ...init.headers,
       },
@@ -163,17 +165,18 @@ async function call<T = unknown>(path: string, init: RequestInit = {}): Promise<
     // Token rejected (expired/revoked): get a fresh one once and retry.
     if (res.status === 401 && !refreshed) {
       refreshed = true
+      accessToken = await token(true)
       continue
     }
     // Microsoft asks us to slow down: wait the time it names (capped), then try again.
-    if ((res.status === 429 || res.status === 503) && attempt < 3) {
+    if (attempt < 3 && retryGraph(path, init.method ?? 'GET', res.status)) {
       const wait = Math.min(Number(res.headers.get('Retry-After')) || 2 ** (attempt + 1), 20)
       await new Promise((r) => setTimeout(r, wait * 1000))
       continue
     }
     if (res.status === 429) throw new Error('Microsoft is rate-limiting requests (429). Wait a minute, then press Refresh.')
     if (!res.ok) throw new Error(`Microsoft Graph ${res.status}: ${await res.text()}`)
-    return (res.status === 204 ? undefined : await res.json()) as T
+    return graphResult<T>(path, res)
   }
 }
 
